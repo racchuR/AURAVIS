@@ -6,3 +6,5 @@ __pycache__/
 datasets/
 outputs/*.csv
 .env
+
+VIVA_NOTES.md
