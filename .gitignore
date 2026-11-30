@@ -1,0 +1,8 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+datasets/
+outputs/*.csv
+.env

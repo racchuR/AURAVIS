@@ -1,0 +1,7 @@
+Flask>=3.0,<4
+numpy>=1.26,<3
+opencv-python>=4.8,<5
+tensorflow>=2.15,<2.22
+Pillow>=10
+pandas>=2
+ultralytics>=8.3,<9

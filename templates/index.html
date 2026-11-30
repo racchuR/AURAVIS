@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AURAVIS Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <header>
+        <div class="brand"><b>A</b>
+            <div>
+                <h1>AURAVIS</h1><small>EMOTION • ACTIVITY • OBJECT TRACKER</small>
+            </div>
+        </div><span class="online">● SYSTEM READY</span>
+    </header>
+    <main>
+        <section class="intro">
+            <div><small>REAL-TIME VISION SYSTEM</small>
+                <h2>Monitoring Dashboard</h2>
+                <p>Start your webcam to analyse a frame with the AI modules.</p>
+            </div>
+            <div><button id="startButton">Start camera</button> <button id="stopButton" class="secondary" disabled>Stop
+                    camera</button></div>
+        </section>
+        <section class="grid">
+            <article class="card">
+                <div class="heading">
+                    <h3>Live camera</h3><span id="cameraStatus">OFFLINE</span>
+                </div>
+                <video id="camera" autoplay playsinline muted></video><canvas id="captureCanvas" hidden></canvas>
+                <p id="cameraMessage">Allow camera access after pressing Start camera.</p>
+            </article>
+            <article class="card">
+                <div class="heading">
+                    <h3>AI results</h3><span>LATEST</span>
+                </div>
+                <div class="result"><small>Emotion</small><strong id="emotion">Waiting...</strong><small
+                        id="emotionConfidence">Confidence: --</small></div>
+                <div class="result"><small>Activity</small><strong id="activity">Waiting...</strong><small
+                        id="activityConfidence">Confidence: --</small></div>
+                <div class="result"><small>Objects</small><strong id="objects">Waiting...</strong><small
+                        id="objectCount">0 objects</small></div>
+                <p class="note">Predictions can be wrong. Human verification is required. A detected object or
+                    expression does not prove intent.</p>
+            </article>
+        </section>
+        <section class="card history">
+            <div class="heading">
+                <h3>Detection history</h3><button id="refreshHistory" class="secondary">Refresh</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Emotion</th>
+                            <th>Activity</th>
+                            <th>Objects</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody">
+                        <tr>
+                            <td colspan="4">No records yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>
