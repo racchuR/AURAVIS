@@ -5,3 +5,4 @@ tensorflow>=2.15,<2.22
 Pillow>=10
 pandas>=2
 ultralytics>=8.3,<9
+mediapipe==0.10.35
