@@ -39,3 +39,29 @@ Open http://127.0.0.1:5000 and allow camera access. For a phone on the same Wi-F
 
 ## Limitations
 Emotion predictions are estimates of facial-expression patterns, not proof of a person's internal emotional state. Object detection does not infer intent. A detected object or action is not proof of wrongdoing. Human review is required for important alerts.
+
+
+## Deployment
+
+### Render Deployment
+AURAVIS was initially deployed using Render. The web application was successfully built and deployed, but the free instance had insufficient memory (512 MB) to run all three AI components together:
+
+- Emotion Recognition
+- Activity Recognition
+- Object Detection
+
+This resulted in memory-related crashes during AI processing.
+
+### Cloudflare Tunnel
+To provide public access , Cloudflare Tunnel was used.
+
+The Flask application runs locally, and Cloudflare Tunnel provides a temporary public URL to access the dashboard from other devices.
+
+**Current deployment status:**
+- Source code hosted on GitHub.
+- Local application powered by Flask.
+- Public access through Cloudflare Quick Tunnel.
+- AI processing performed on the local machine.
+- Laptop and application must remain running for public access.
+
+**Note:** Cloudflare Quick Tunnel is currently used for demonstration purposes and is not permanent cloud hosting.
